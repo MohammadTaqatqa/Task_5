@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Search List</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body {
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6, #4f46e5);
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    padding: 2rem;
+    color: white;
+  }
+  .btn-glass {
+    background: linear-gradient(to right, #3730a3, #2563eb, #7c3aed);
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-glass:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  }
+  input {
+    background: rgba(255,255,255,0.9);
+    color: black;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    border: none;
+    outline: none;
+    width: 100%;
+  }
+  li {
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+  }
+  li:hover {
+    background: rgba(255,255,255,0.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="max-w-3xl mx-auto space-y-6">
+  <header class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+    <a href="home.html" class="btn-glass">← Back to Home</a>
+    <h1 class="text-4xl md:text-5xl font-extrabold drop-shadow-lg"> Live Search </Search></h1>
+  </header>
+
+  <input id="search" type="text" placeholder="Search here..." />
+
+  <ul id="items" class="space-y-2 text-white text-lg"></ul>
+</div>
+
+<script type="module">
+const itemsData = ['Ahmed', 'Ali', 'Sara', 'Laila', 'Omar', 'Khaled', 'Mona', 'Hanan', 'Yousef', 'Nadia'];
+const itemsEl = document.getElementById('items');
+const searchInput = document.getElementById('search');
+
+function render(list) {
+  itemsEl.innerHTML = '';
+  list.forEach(name => {
+    const li = document.createElement('li');
+    li.textContent = name;
+    li.className = "bg-white/10 cursor-pointer";
+    itemsEl.appendChild(li);
+  });
+}
+
+searchInput.addEventListener('input', e => {
+  const query = e.target.value.toLowerCase();
+  const filtered = itemsData.filter(name => name.toLowerCase().includes(query));
+  render(filtered);
+});
+
+render(itemsData);
+</script>
+
+</body>
+</html>
